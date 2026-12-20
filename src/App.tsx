@@ -1,6 +1,7 @@
 import "./App.css"
-import { ProfileCard } from "./componets/ui/cards/profileCard"
-import { LanguageCard, type LanguageCardProps } from "./componets/ui/cards/languageCard"
+import { Card, type CardProps } from "./componets/ui/cards/card"
+
+import avatar from './assets/avatar.webp'
 
 import csharpImg from './assets/Csharp.jpg'
 import jsImg from './assets/js.jpg'
@@ -18,9 +19,9 @@ import go from './assets/go.jpg'
 import raspberry from './assets/raspberry.jpg'
 import blender from './assets/blender.jpg'
 
-const languages: LanguageCardProps[] = [{id:0, title:'C#', imageUrl:csharpImg}, {id:1, title:'JS', imageUrl:jsImg}, {id:2, title:'Bash', imageUrl:bashImg}, {id:3, title:'HTML', imageUrl:htmlImg}] 
+const languages: CardProps[] = [{id:0, title:'C#', imageUrl:csharpImg}, {id:1, title:'JS', imageUrl:jsImg}, {id:2, title:'Bash', imageUrl:bashImg}, {id:3, title:'HTML', imageUrl:htmlImg}] 
 
-const technologies: LanguageCardProps[] = [
+const technologies: CardProps[] = [
   { id: 0, title: 'BSD', imageUrl: bsd, bio: 'семейство операционных систем' },
   { id: 1, title: 'C++', imageUrl: cpp, bio: 'язык системного программирования' },
   { id: 2, title: 'DevOps', imageUrl: devops, bio: 'методология разработки и администрирования' },
@@ -37,12 +38,12 @@ const technologies: LanguageCardProps[] = [
 function App(){
     return <div>
         <div>
-        <ProfileCard/>
+        <Card title="Роман" bio="Практика по react" imageUrl={avatar}/>
         </div>
         <h1> Знаю такие языки как:</h1>
         <div className="languages-list">
             {languages.map((lang) => (
-                <LanguageCard
+                <Card
                 key={lang.id}
                 title={lang.title}
                 imageUrl={lang.imageUrl}/>
@@ -51,7 +52,7 @@ function App(){
         <h1>Хочу изучить:</h1>
         <div className="languages-list">
             {technologies.map((tech) => (
-                <LanguageCard
+                <Card
                 key={tech.id}
                 title={tech.title}
                 bio={tech.bio}

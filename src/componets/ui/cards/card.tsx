@@ -1,14 +1,14 @@
 import '../css/card.css';
 
 
-export interface LanguageCardProps{
+export interface CardProps{
     id?: number;
     title?: string;
     bio?:string;
     imageUrl?: string;
 }
 
-export function LanguageCard({title, bio, imageUrl} : LanguageCardProps){
+export function Card({title, bio, imageUrl} : CardProps){
     return (
     <div className="profile-card">
       <div className="profile-card__image-wrapper">
