@@ -1,13 +1,17 @@
 import "./App.css"
 import { Card, type CardProps } from "./componets/ui/cards/card"
+import { useState } from "react"
 
+//фото для профиля
 import avatar from './assets/avatar.webp'
 
+//фото для ЯП
 import csharpImg from './assets/Csharp.jpg'
 import jsImg from './assets/js.jpg'
 import bashImg from './assets/bash.jpg'
 import htmlImg from './assets/html.jpg'
 
+//фото для технологий
 import bsd from './assets/bsd.webp'
 import cpp from './assets/cpp.jpg'
 import devops from './assets/devops.jpg'
@@ -36,21 +40,33 @@ const technologies: CardProps[] = [
 
 
 function App(){
+    const [isLanguagesOpen, setIsLanguagesOpen] = useState(true)
+    const [isTechOpen, setIsTechOpen] = useState(true)
+
     return <div>
         <div>
-        <Card title="Роман" bio="Практика по react" imageUrl={avatar}/>
+        <Card title="Роман" bio="Практика по react" imageUrl={avatar} showLike={true}/>
         </div>
-        <h1> Знаю такие языки как:</h1>
-        <div className="languages-list">
+        <h1> Знаю такие языки как:{" "}
+            <button onClick={() => setIsLanguagesOpen((prev) => !prev)}>
+                {isLanguagesOpen ? "Скрыть" : "Показать"}
+            </button>
+        </h1>
+        {isLanguagesOpen && (<div className="languages-list">
             {languages.map((lang) => (
                 <Card
                 key={lang.id}
                 title={lang.title}
                 imageUrl={lang.imageUrl}/>
             ))}
-        </div>
-        <h1>Хочу изучить:</h1>
-        <div className="languages-list">
+        </div>)}
+        <h1>
+            Хочу изучить:{" "}
+            <button onClick={() => setIsTechOpen((prev) => !prev)}>
+                {isTechOpen ? "Скрыть" : "Показать"}
+            </button>
+        </h1>
+        {isTechOpen && (<div className="languages-list">
             {technologies.map((tech) => (
                 <Card
                 key={tech.id}
@@ -58,7 +74,7 @@ function App(){
                 bio={tech.bio}
                 imageUrl={tech.imageUrl}/>
             ))}
-        </div>
+        </div>)}
     </div>
 }
 export default App
